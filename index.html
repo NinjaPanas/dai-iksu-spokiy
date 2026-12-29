@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Дай іксу спокій</title>
+<meta name="claude:search" content="Навчальна гра українською про перенесення через знак рівності. Числа перетягують через міст-дорівнює між двома летючими островами, і вони перевертаються: мінус стає плюсом, множення діленням. Є короткий урок-презентація, рівні, формули та своє рівняння. Схоже на DragonBox, тренажер лінійних рівнянь, алгебра для 7 класу.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Гра про рівняння: перетягни число через знак рівності й подивися, як мінус стає плюсом, а множення діленням.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Дай іксу спокій">
+<meta property="og:description" content="Гра про рівняння: перетягни число через знак рівності й подивися, як мінус стає плюсом, а множення діленням.">
+<meta property="og:url" content="https://ninjapanas.github.io/dai-iksu-spokiy/">
+<meta property="og:image" content="https://ninjapanas.github.io/dai-iksu-spokiy/docs/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke-width='32' stroke-linecap='round'%3E%3Cpath d='M22 30 78 82M78 30 22 82' stroke='%23d79400'/%3E%3Cpath d='M22 20 78 74M78 20 22 74' stroke='%23ffcf24'/%3E%3C/g%3E%3Ccircle cx='38' cy='44' r='10' fill='%23fff'/%3E%3Ccircle cx='62' cy='44' r='10' fill='%23fff'/%3E%3Ccircle cx='40' cy='45' r='5'/%3E%3Ccircle cx='60' cy='45' r='5'/%3E%3Cpath d='M38 60q12 14 24 0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky1:light-dark(#6cc9f4,#122c47);--sky2:light-dark(#d9f4ff,#3b7391);--ink:light-dark(#0c2a42,#f0f9ff);
+--cloud:light-dark(#ffffff,#5b8fab);--far:light-dark(#9fdcf3,#2b5a78);--sun:light-dark(#fff3b0,#f6f1d8);
+--grass:light-dark(#74c545,#4d9440);--grass2:light-dark(#4f9f2f,#356f2f);--soil:light-dark(#b0703f,#7f5233);--soil2:light-dark(#84502a,#5b3820);
+--plank:light-dark(#5b3315,#f2c48c);--plank2:light-dark(#8a5426,#c08a4e);
+--paper:light-dark(#ffffff,#16242f);--line:light-dark(#d5e8f6,#22384a);--pen:light-dark(#1c3fa8,#a9c8ff);--margin:light-dark(#f08a86,#a34e4c);
+--card:light-dark(#ffffff,#1e303e);--edge:light-dark(#b9d3e4,#36506300);--btn:light-dark(#e3f3fc,#2a4355);--ring:light-dark(#ffffff,#0f2233);
+--x:#ffcf24;--x2:#d79400;--pos:#1d5fd6;--pos2:#113c8d;--neg:#e23d2b;--neg2:#9c2113;--mul:#7a3ccf;--mul2:#4e218c;--den:#0b8460;--den2:#05533c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;display:grid;grid-template-rows:auto auto minmax(290px,1fr) auto;color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",system-ui,sans-serif;background:linear-gradient(var(--sky1),var(--sky2) 75%);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+
+header{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:10px max(16px,3vw)}
+header strong{font-weight:900;font-size:18px;margin-right:auto}
+nav{display:flex;gap:4px}
+nav button{height:44px;padding:0 14px;border-radius:22px;font-weight:500}
+nav button[aria-current=true]{background:var(--card);font-weight:700}
+#snd{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+#snd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
+
+#head{padding:4px max(16px,3vw) 0;display:grid;justify-items:center;text-align:center;gap:8px;z-index:2}
+h1{margin:0;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.05;text-wrap:balance}
+#head p{margin:0;max-width:62ch;font-size:clamp(16px,1.9vw,19px);line-height:1.4;text-wrap:pretty}
+#strip{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:4px 4px 8px;scrollbar-width:thin}
+#strip button{flex:none;width:44px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--card) 65%,transparent);font-weight:700;line-height:1.1;display:grid;place-content:center}
+#strip button small{display:block;font-size:13px;letter-spacing:-1px;color:light-dark(#8a5c00,#ffd75e);height:14px}
+#strip button[aria-current=true]{background:var(--x);color:#332100}
+#strip button[aria-current=true] small{color:#6b4500}
+#strip i{flex:none;width:8px}
+form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:end}
+form label{display:grid;text-align:left;font-size:14px;gap:2px}
+form input,form select{height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--card);padding:0 12px;font-size:20px;font-weight:500}
+form input{width:min(250px,70vw)}
+
+#stage{position:relative;overflow-x:clip;overflow-y:visible;user-select:none;-webkit-user-select:none;container-type:size}
+#bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#eq{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);font-size:64px;font-weight:900}
+.side{position:relative;transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.isl{position:absolute;left:2%;right:2%;top:calc(43% + 1.02em);height:max(120px,34%);width:96%;overflow:visible}
+.row0{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.14em;width:max-content}
+.term,.frac,.r{display:flex;align-items:center}
+.term{gap:.02em;padding:0;font:inherit;color:inherit;border-radius:.2em}
+.frac{flex-direction:column;gap:.1em;font-size:.8em}.frac>.r:first-child{margin-bottom:.1em}
+.r{gap:.02em;justify-content:center}
+.bar{display:block;align-self:stretch;min-width:1em;height:.1em;border-radius:.05em;background:var(--ink)}
+.op,.dot,.par{font-weight:900;font-size:.72em;padding:0 .08em;line-height:1}
+.par{font-size:1.05em;font-weight:500}
+.tile{position:relative;display:grid;grid-auto-flow:column;place-content:center;align-items:center;height:1em;min-width:.86em;padding:0 .16em;border-radius:.24em;color:#fff;background:var(--c);box-shadow:0 0 0 .045em var(--ring),0 .1em 0 .045em var(--c2);line-height:1;font-weight:700}
+.tile>span{font-size:.62em;white-space:nowrap}
+.tile sub{font-size:.6em}
+.pos{--c:var(--pos);--c2:var(--pos2)}.neg{--c:var(--neg);--c2:var(--neg2)}.mul{--c:var(--mul);--c2:var(--mul2)}.den{--c:var(--den);--c2:var(--den2)}
+.rest{color:var(--ink);background:color-mix(in srgb,var(--card) 55%,transparent);box-shadow:none;outline:.04em dashed var(--ink);outline-offset:-.04em}
+.zero{color:var(--ink);background:none;box-shadow:none}
+.ask{--c:#33475a;--c2:#17232e}
+.unk{background:none;box-shadow:none;padding:0;width:1.06em;min-width:0;height:1.06em;color:#332100}
+.unk>svg{width:100%;height:100%;overflow:visible;display:block}
+.unk.let{background:var(--x);box-shadow:0 0 0 .045em var(--ring),0 .1em 0 .045em var(--x2);border-radius:.42em .42em .3em .3em;width:1em;height:1em}
+.unk.let svg{position:absolute;left:18%;top:-22%;width:64%;height:auto}
+.unk.let>span{font-size:.66em}
+.say{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);font-size:15px!important;font-weight:500;padding:7px 12px;border-radius:14px;white-space:nowrap;pointer-events:none}
+.say::after{content:"";position:absolute;left:50%;top:100%;border:7px solid transparent;border-top-color:var(--card);transform:translateX(-50%)}
+[data-m]{cursor:grab;touch-action:none}
+button.tile[data-m]:hover,button.term[data-m]:hover{filter:brightness(1.1)}
+.lifted{visibility:hidden;position:relative}
+.lifted::after{content:attr(data-rest);visibility:visible;position:absolute;left:50%;top:50%;width:.86em;height:.9em;transform:translate(-50%,-50%);display:grid;place-content:center;font-weight:700;font-size:.8em;color:var(--ink);background:color-mix(in srgb,var(--card) 55%,transparent);outline:.04em dashed var(--ink);border-radius:.24em}
+#br{position:relative;width:clamp(46px,1.5em,150px)}
+#eqs{position:absolute;left:0;right:0;top:43%;height:.5em;margin-top:-.25em;transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+#eqs i{position:absolute;left:8%;right:8%;height:.15em;border-radius:.05em;background:repeating-linear-gradient(90deg,var(--plank) 0 .17em,var(--plank2) .17em .2em)}
+#eqs i:nth-child(1){top:.04em}#eqs i:nth-child(2){bottom:.04em}
+#eqs b{position:absolute;left:50%;top:-35%;height:170%;width:.13em;margin-left:-.065em;border-radius:.06em;background:var(--neg);transform:rotate(24deg) scaleY(0);transition:transform .25s}
+.off #eqs b{transform:rotate(24deg) scaleY(1)}
+#gate{position:absolute;left:50%;top:6%;bottom:12%;width:0;border-left:3px dashed var(--ink);opacity:0;transition:opacity .2s}
+.drag #gate{opacity:.4}
+.chip{position:absolute;left:50%;top:calc(43% + var(--u,64px)*1.3);transform:translateX(-50%);height:44px;padding:0 18px;border-radius:22px;background:var(--x);color:#332100;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 var(--x2);z-index:2;animation:pulse 1.3s infinite}
+.chip.alt{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--edge)}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.07)}}
+#ghost{position:absolute;left:0;top:0;z-index:5;pointer-events:none;font-weight:900;perspective:700px;cursor:grabbing}
+.flip{display:grid;transform-style:preserve-3d;transition:transform .13s}
+.face{grid-area:1/1;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.fly{position:absolute;margin:0;pointer-events:none;z-index:4}
+.fly .say{display:none}
+.bit{position:absolute;width:14px;height:14px;border-radius:3px;pointer-events:none;z-index:6}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+.win .unk{animation:hop .7s 3}
+@keyframes hop{40%{transform:translateY(-.28em) rotate(-9deg)}70%{transform:translateY(0) rotate(6deg)}}
+#pick{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border-radius:22px;padding:16px 18px;z-index:7;text-align:center;width:min(360px,92%);box-shadow:0 10px 0 #0003}
+#pick p{margin:0 0 12px;font-weight:700}
+#pick div{display:flex;gap:14px;justify-content:center;font-size:58px}
+#pick div button{padding:0 .28em;height:1.05em}
+#pick>button{margin-top:14px;height:44px;padding:0 14px;text-decoration:underline}
+#cards{position:absolute;inset:0;padding:16px max(16px,3vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-content:center;max-width:1100px;margin:auto}
+#cards div{background:var(--card);border-radius:22px;padding:20px 12px;display:grid;justify-items:center;gap:12px;text-align:center;font-size:15px;line-height:1.35}
+#cards span.go{display:flex;align-items:center;gap:.2em;font-size:clamp(34px,5cqw,52px);height:2.1em;font-weight:900}
+#cards svg{width:.6em;height:.5em;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+#dock{position:relative;z-index:3;background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px;padding:16px max(16px,3vw) 20px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 28px;align-items:start}
+#coach{min-height:76px;margin:0;font-size:17px;line-height:1.45;font-weight:500;background:var(--paper);border-radius:12px;padding:6px 8px}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ctl>span{background:var(--paper);padding:4px 8px;font-size:15px}
+#ctl button,form button{height:48px;padding:0 18px;border-radius:14px;background:var(--btn);font-weight:500}
+#ctl button.go,form button.go{background:var(--x);color:#332100;font-weight:700;box-shadow:0 4px 0 var(--x2)}
+#ctl button:disabled{opacity:.45;cursor:default}
+#left{display:grid;gap:10px}
+#exp{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;background:var(--paper);width:fit-content;border-radius:8px;padding-right:8px;cursor:pointer}
+#exp input{width:22px;height:22px;accent-color:#7a3ccf}
+#book{border-left:2px solid var(--margin);padding-left:16px;font:700 27px/44px Caveat,"Segoe Print",cursive;color:var(--pen);max-height:198px;overflow:auto;min-height:120px}
+#book div{display:flex;gap:18px;justify-content:space-between;min-height:44px;align-items:center;width:fit-content;min-width:min(100%,260px)}
+#book em{font-style:normal;color:light-dark(#b3261e,#ff9c92);border-left:2px solid currentColor;padding-left:10px;line-height:30px;white-space:nowrap}
+#book div>span{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:.95;font-size:.86em}
+.fr>span:first-child{border-bottom:2px solid;padding:0 4px 1px}
+#coach .fr{font-size:.86em;line-height:1.15;margin:0 2px}
+.nx{font-style:italic}
+@media(max-width:760px){
+ header strong{font-size:0}nav{margin-right:auto}
+ #dock{grid-template-columns:minmax(0,1fr);gap:12px}#coach{min-height:60px;font-size:16px}
+ #book{max-height:140px;min-height:92px;font-size:24px}
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cards div{padding:10px 8px;gap:4px;font-size:14px}#cards span.go{font-size:32px;height:1.9em}
+ body.cards{grid-template-rows:auto auto minmax(370px,1fr) auto}
+ nav button{padding:0 11px}#ctl button{padding:0 14px}.chip{font-size:14px;padding:0 11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <strong>Дай іксу спокій</strong>
+ <nav aria-label="Розділи"><button id="v-urok" data-v="urok">Урок</button><button id="v-hra" data-v="hra">Гра</button><button id="v-svoie" data-v="svoie">Своє рівняння</button></nav>
+ <button id="snd" aria-pressed="true" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg></button>
+</header>
+<section id="head">
+ <h1 id="h">Дай іксу спокій</h1>
+ <p id="p">Ікс любить тишу, а довкола нього товпляться числа. Переведи їх через міст, і стане видно, чому він дорівнює.</p>
+ <div id="strip" hidden aria-label="Рівні"></div>
+ <form id="own" hidden>
+  <label for="src">Рівняння або формула<input id="src" value="3x - 56 = 0" autocomplete="off" spellcheck="false" maxlength="60"></label>
+  <label for="unk" id="unkl">Шукаємо<select id="unk"></select></label>
+  <button class="go">Поставити</button><button type="button" id="rnd">Випадкове</button>
+ </form>
+</section>
+<main id="stage">
+ <svg id="bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="985" cy="105" r="62" fill="var(--sun)"/>
+  <g fill="var(--far)"><path d="M90 330q70-26 150 0-20 50-62 74-16 14-32-2-40-30-56-72z"/><path d="M930 300q56-20 118 0-14 40-48 58-14 10-26-2-32-22-44-56z"/><path d="M560 540q50-18 108 0-14 34-44 52-12 8-22-2-30-18-42-50z"/></g>
+  <g fill="var(--cloud)"><path opacity=".9" d="M150 150a34 34 0 0 1 62-20 46 46 0 0 1 84 16 30 30 0 0 1 6 60H156a28 28 0 0 1-6-56z"/><path opacity=".75" d="M690 92a24 24 0 0 1 44-14 32 32 0 0 1 58 12 21 21 0 0 1 4 42H694a20 20 0 0 1-4-40z"/>
+  <path opacity=".8" d="M-20 600v-60a60 60 0 0 1 104-34 78 78 0 0 1 142-6 66 66 0 0 1 116 26 54 54 0 0 1 98 14 60 60 0 0 1 112 4 70 70 0 0 1 128-20 62 62 0 0 1 112-10 76 76 0 0 1 140 2 66 66 0 0 1 118 14 56 56 0 0 1 104 10 50 50 0 0 1 76 40v60z"/></g>
+ </svg>
+ <div id="eq">
+  <div class="side" id="sL"><svg class="isl" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path d="M14 26Q30 8 70 14 200-6 340 14 376 10 388 28 372 74 312 96 286 142 214 158 186 162 168 138 110 122 84 88 32 74 14 26z" fill="var(--soil)"/><path d="M388 28Q372 74 312 96 286 142 214 158 236 118 262 88 330 66 388 28z" fill="var(--soil2)"/><path d="M8 24Q24 2 70 10 200-10 340 10 382 4 394 26 378 48 344 38 330 60 300 40 262 58 234 40 196 62 164 40 128 58 102 40 70 56 54 38 18 46 8 24z" fill="var(--grass)"/><path d="M394 26Q378 48 344 38 330 60 300 40 262 58 234 40 300 34 394 26z" fill="var(--grass2)"/></svg><div class="row0" id="rL"></div><button class="chip" id="cL" hidden></button></div>
+  <div id="br"><span id="gate"></span><div id="eqs" role="img" aria-label="дорівнює"><i></i><i></i><b></b></div></div>
+  <div class="side" id="sR"><svg class="isl" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path d="M12 28Q24 10 60 14 200-6 330 14 370 8 386 26 368 74 316 88 290 122 232 138 214 162 186 158 114 142 88 96 28 74 12 28z" fill="var(--soil)"/><path d="M386 26Q368 74 316 88 290 122 232 138 214 162 186 158 228 118 250 84 330 62 386 26z" fill="var(--soil2)"/><path d="M6 26Q18 4 60 10 200-10 330 10 376 2 392 24 382 46 346 38 330 56 298 40 272 62 236 40 204 58 166 40 138 60 100 40 70 60 56 38 22 48 6 26z" fill="var(--grass)"/><path d="M392 24Q382 46 346 38 330 56 298 40 272 62 236 40 300 34 392 24z" fill="var(--grass2)"/></svg><div class="row0" id="rR"></div><button class="chip" id="cR" hidden></button></div>
+ </div>
+ <div id="cards" hidden></div>
+ <div id="pick" hidden role="dialog" aria-label="Обери, яким стане число"><p></p><div></div><button id="pickno">Повернути на місце</button></div>
+</main>
+<section id="dock">
+ <div id="left"><p id="coach" role="status"></p><div id="ctl"></div>
+ <label id="exp" for="expert" hidden><input type="checkbox" id="expert">Сам обираю, що станеться на мосту</label></div>
+ <div id="book" tabindex="0" aria-label="Запис у зошиті"></div>
+</section>
+<script>
+{
+/* ---------- the maths: an equation is {L:[terms], R:[terms], x}, a term is {s:sign, n:[factors], d:[divisors]} ---------- */
+let uid=1;
+const nid=()=>'e'+uid++, copy=o=>JSON.parse(JSON.stringify(o)), oth=s=>s==='L'?'R':'L';
+const N=v=>({id:nid(),k:'n',v}), Sy=v=>({id:nid(),k:'s',v}), G=t=>({id:nid(),k:'g',t}), T=(s,n,d=[])=>({id:nid(),s,n,d});
+const fresh=o=>{o=copy(o);const w=q=>{if(q&&typeof q==='object'){if(q.id)q.id=nid();Object.values(q).forEach(w)}};w(o);return o};
+const hasX=(o,x)=>Array.isArray(o)?o.some(q=>hasX(q,x)):o.k?(o.k==='s'?o.v===x:o.k==='g'&&hasX(o.t,x)):hasX(o.n,x)||hasX(o.d,x);
+
+function parse(src){
+ const s=src.replace(/[−–—]/g,'-').replace(/[·×∙]/g,'*').replace(/[:÷]/g,'/').replace(/\s+/g,'').replace(/[хХX]/g,'x')
+  .replace(/[₀-₉]/g,c=>c.charCodeAt(0)-0x2080).replace(/(\d),(\d)/g,'$1.$2');
+ const parts=s.split('=');
+ if(parts.length!==2||!parts[0]||!parts[1])throw Error('Потрібен один знак = і щось з обох боків від нього.');
+ const side=str=>{
+  const tk=str.match(/\d+(?:\.\d+)?|\p{L}\d*|[-+*/()]|./gu);let i=0;
+  if(tk.some(t=>!/^(\d|\p{L}|[-+*/()])/u.test(t)))throw Error('Тут є символ, якого гра не знає. Підійдуть числа, літери, + − · / і дужки.');
+  const bad=()=>{throw Error('Щось не так із записом. Приклад: 2(x + 3) = 16')};
+  const expr=()=>{const out=[];do{let g=1;while(tk[i]==='+'||tk[i]==='-'){if(tk[i]==='-')g=-g;i++}const t=term();t.s*=g;out.push(t)}while(tk[i]==='+'||tk[i]==='-');return out};
+  const term=()=>{const t=T(1,[]);let den=false;
+   for(;;){(den?t.d:t.n).push(fac());
+    if(tk[i]==='*'){den=false;i++}else if(tk[i]==='/'){den=true;i++}else if(tk[i]!==undefined&&/^[\d\p{L}(]/u.test(tk[i]))den=false;else break}
+   if(t.n[0].k==='n'&&t.n[0].v<0){t.n[0].v*=-1;t.s=-1}
+   return t};
+  const fac=()=>{const c=tk[i++];if(c===undefined)bad();
+   if(/^\d/.test(c))return N(+c);if(/^\p{L}/u.test(c))return Sy(c);
+   if(c==='-'){const f=fac();if(f.k!=='n')bad();f.v=-f.v;return f}
+   if(c==='('){const e=expr();if(tk[i++]!==')')bad();if(e.length===1&&e[0].n.length===1&&!e[0].d.length&&e[0].n[0].k==='n')return N(e[0].s*e[0].n[0].v);return G(e)}
+   bad()};
+  const e=expr();if(i<tk.length)bad();
+  return e.length===1&&e[0].n.length===1&&e[0].n[0].v===0?[]:e};
+ return{L:side(parts[0]),R:side(parts[1])}}
+
+const sf=f=>f.k==='g'?'('+str(f.t)+')':String(f.v);
+const str=ts=>ts.map(t=>(t.s<0?'-':'+')+t.n.map(sf).join('*')+'/'+t.d.map(sf).join('*')).join('');
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a), isInt=v=>Math.abs(v-Math.round(v))<1e-7;
+function rat(p,q){if(q<0){p=-p;q=-q}
+ if(!isInt(p)||!isInt(q)){const v=p/q;if(isInt(v*1e4))return[Math.round(v*1e4)/1e4,1];while(!isInt(p)||!isInt(q)){p*=10;q*=10}}
+ p=Math.round(p);q=Math.round(q);const g=gcd(p,q)||1;return[p/g,q/g]}
+function simp(ts){const acc=[];
+ for(const t of ts){let p=t.s,q=1,first;const n=[],d=[];
+  const take=(f,up)=>{
+   if(f.k==='n'){first??=f.id;up?p*=f.v:q*=f.v}
+   else if(f.k==='g'){const g=simp(f.t);
+    if(!g.length){if(up)p=0}
+    else if(g.length===1){p*=g[0].s;g[0].n.forEach(h=>take(h,up));g[0].d.forEach(h=>take(h,!up))}
+    else(up?n:d).push({...f,t:g})}
+   else(up?n:d).push(f)};
+  t.n.forEach(f=>take(f,true));t.d.forEach(f=>take(f,false));
+  for(let i=n.length;i--;){const j=d.findIndex(f=>sf(f)===sf(n[i]));if(j>=0){n.splice(i,1);d.splice(j,1)}}
+  const key=n.map(sf).sort().join('*')+'/'+d.map(sf).sort().join('*'),a=acc.find(a=>a.key===key);
+  if(a){a.p=a.p*q+p*a.q;a.q*=q;a.merged=true}else acc.push({key,p,q,n,d,id:t.id,first})}
+ const out=[];
+ for(const a of acc){const[p,q]=rat(a.p,a.q);if(!p)continue;
+  const nf=v=>({id:a.merged||!a.first?nid():a.first,k:'n',v}),n=[...a.n],d=[...a.d];
+  if(q!==1)d.unshift(N(q));
+  if(Math.abs(p)!==1||!n.length)n.unshift(nf(Math.abs(p)));
+  if(n.length===1&&n[0].k==='g'&&!d.length)out.push(...n[0].t.map(u=>({...u,s:u.s*Math.sign(p)})));
+  else out.push({id:a.id,s:Math.sign(p),n,d})}
+ return out}
+const can=ts=>str(ts)!==str(simp(ts));
+const isX=(ts,x)=>ts.length===1&&ts[0].s>0&&ts[0].n.length===1&&ts[0].n[0].v===x&&!ts[0].d.length;
+const aloneSide=e=>isX(e.L,e.x)&&!hasX(e.R,e.x)?'L':isX(e.R,e.x)&&!hasX(e.L,e.x)?'R':null;
+const done=e=>{const s=aloneSide(e);return s&&!can(e[oth(s)])?s:null};
+const evF=(f,m)=>f.k==='n'?f.v:f.k==='s'?(m[f.v]??3):ev(f.t,m);
+const ev=(ts,m)=>ts.reduce((a,t)=>a+t.s*t.n.reduce((b,f)=>b*evF(f,m),1)/t.d.reduce((b,f)=>b*evF(f,m),1),0);
+
+const unwrap=A=>{if(A.length===1&&A[0].s>0&&A[0].n.length===1&&A[0].n[0].k==='g'&&!A[0].d.length)A.splice(0,1,...A[0].n[0].t)};
+const one=B=>{ /* turn the other side into a single term, so that it is multiplied or divided as a whole */
+ if(!B.length)B.push(T(1,[N(0)]));
+ if(B.length>1){const s=simp(B);if(s.length>1)B.splice(0,B.length,T(1,[G(copy(B))]));else B.splice(0,B.length,...(s.length?s:[T(1,[N(0)])]))}
+ return B[0]};
+const putDen=(B,f)=>one(B).d.push(f);
+const putNum=(B,f,x)=>{const t=one(B);let i=t.n.length;
+ if(f.k==='n')i=t.n.findIndex(g=>g.k!=='n');else if(f.v!==x)i=t.n.findIndex(g=>g.v===x);
+ t.n.splice(i<0?t.n.length:i,0,f)};
+
+/* a move is {type:'term'|'mul'|'den'|'neg', side, tid, fid} */
+function apply(eq,m){
+ const e=copy(eq),A=e[m.side],B=e[oth(m.side)],i=A.findIndex(t=>t.id===m.tid),t=A[i];let disp;
+ const tmp=v=>({...N(v),tmp:1});
+ if(m.type==='term'){A.splice(i,1);t.s=-t.s;B.push(t);disp=copy(e);disp[m.side].splice(i,0,T(1,[tmp(0)]))}
+ else{
+  if(A.length>1)return{err:A.find(u=>u.id!==m.tid&&!hasX(u,e.x))||A.find(u=>u.id!==m.tid)};
+  const up=m.type!=='den',list=up?t.n:t.d,j=list.findIndex(f=>f.id===m.fid);
+  const f=m.type==='neg'?N(-1):list.splice(j,1)[0];
+  if(up){if(f.k==='n'&&t.s<0){if(m.type==='mul')f.v=-f.v;t.s=1}putDen(B,f)}else putNum(B,f,e.x);
+  disp=copy(e);const q=disp[m.side][0];(up?q.n:q.d).splice(Math.max(j,0),0,tmp(1));
+  if(!t.n.length)t.n.push(N(1));
+  unwrap(A)}
+ return{eq:e,disp}}
+
+const openable=(ts,x)=>ts.some(t=>t.n.some(f=>f.k==='g'&&hasX(f,x)));
+function open(ts,x){return ts.flatMap(t=>{const j=t.n.findIndex(f=>f.k==='g'&&hasX(f,x));if(j<0)return[t];
+ const rest=t.n.filter((_,i)=>i!==j);
+ return t.n[j].t.map(u=>({...T(t.s*u.s,[...fresh(rest),...u.n],[...u.d,...fresh(t.d)])}))})}
+
+/* the next step: used by the hint and to check that an equation can be solved at all */
+function next(e){
+ const x=e.x,l=hasX(e.L,x),r=hasX(e.R,x);
+ if(!l&&!r)return null;
+ if(l&&r){
+  for(const s of'LR')if(can(e[s]))return{calc:s};
+  for(const s of'LR')if(openable(e[s],x))return{open:s};
+  const c=s=>{const t=e[s].find(t=>hasX(t,x));return{t,v:ev([t],{[x]:1})}},a=c('L'),b=c('R'),s=a.v>=b.v?'R':'L';
+  return{type:'term',side:s,tid:(s==='L'?a:b).t.id}}
+ const s=l?'L':'R',o=oth(s),A=e[s];
+ if(can(A))return{calc:s};
+ if(can(e[o]))return{calc:o};
+ if(A.length>1){const t=A.find(t=>!hasX(t,x));return t?{type:'term',side:s,tid:t.id}:null}
+ if(isX(A,x))return null;
+ const t=A[0],mk=(type,f)=>({type,side:s,tid:t.id,fid:f?.id});
+ const f=t.d.find(f=>hasX(f,x))||t.d[0];if(f)return mk('den',f);
+ const g=t.n.find(f=>!hasX(f,x));if(g)return mk('mul',g);
+ return t.s<0?mk('neg'):null}
+function solve(eq){let e=copy(eq),par=0;
+ for(let k=0;k<40;k++){if(done(e))return{e,par,val:ev(e[oth(done(e))],{})};
+  const m=next(e);if(!m)return null;
+  if(m.calc)e[m.calc]=simp(e[m.calc]);else if(m.open)e[m.open]=open(e[m.open],e.x);
+  else{const r=apply(e,m);if(r.err)return null;e=r.eq;par++}}
+ return null}
+
+/* why moving works: the same operation on both sides, frame by frame */
+function why(prev,m){
+ const a=copy(prev),A=a[m.side],B=a[oth(m.side)],i=A.findIndex(t=>t.id===m.tid),t=A[i],out=[],val=()=>ev(A,env);
+ const add=(cap,tl=0)=>out.push({e:copy(a),cap,tl:m.side==='L'?tl:-tl}),v0=val();
+ add('Було так. Ліворуч і праворуч порівну.');
+ let act,end,mid;
+ if(m.type==='term'){
+  const o=fresh(t);o.s=-o.s;const ab=nSide([{...t,s:1}]);act=(o.s>0?'додаємо ':'віднімаємо ')+ab;
+  A.splice(i+1,0,o);var tl=Math.sign(val()-v0);
+  mid=()=>{A.splice(i,2,T(1,[{...N(0),tmp:1}]));return`${sg(t)} і ${sg(o)} разом дають 0. На їхньому місці порожньо.`};
+  end=()=>{A.splice(i,1);return`Тому й здається, що ${sg(t)} перейшло через міст і стало ${sg(o)}. Насправді ми зробили однакове з обома боками.`};
+  var second=()=>B.push(fresh(o))
+ }else{
+  const up=m.type!=='den',list=up?t.n:t.d,f=m.type==='neg'?N(-1):copy(list.find(f=>f.id===m.fid));
+  if(m.type==='mul'&&f.k==='n'&&t.s<0)f.v=-f.v;
+  const w=nF(f,0),wp=nF(f,1),g=fresh(f);act=(up?'ділимо на ':'множимо на ')+w;
+  if(up)t.d.push(g);else putNum(A,g,f.v===a.x?null:a.x);
+  var tl=Math.sign(val()-v0);
+  mid=()=>{const p=m.type==='neg'?0:list.findIndex(h=>h.id===m.fid);if(m.type!=='neg')list.splice(p,1);
+   const ot=up?t.d:t.n;ot.splice(ot.findIndex(h=>h.id===g.id),1);if(up&&f.k==='n')t.s=1;list.splice(p,0,{...N(1),tmp:1});
+   return up?`${w} : ${wp} = 1. Лишилася одиниця, а множення на 1 нічого не міняє.`:`${w} : ${wp} = 1. Унизу лишилася одиниця, а ділення на 1 нічого не міняє.`};
+  end=()=>{list.splice(list.findIndex(h=>h.tmp),1);if(!t.n.length)t.n.push(N(1));unwrap(A);
+   return up?`Тому й здається, що ${w} перейшло через міст і стало внизу дробу. Насправді ми поділили обидва боки на ${w}.`:`Тому й здається, що ${w} перейшло через міст і стало множником. Насправді ми помножили обидва боки на ${w}.`};
+  second=()=>up?putDen(B,fresh(f)):putNum(B,fresh(f),a.x)}
+ add(cap1(act)+' тут. Але тільки з одного боку не можна: рівність зламалась.',tl);
+ second();add(cap1(act)+' і з другого боку. Знову рівно.');
+ const c3=mid();add(c3);const c4=end();add(c4);
+ return out}
+const cap1=s=>s[0].toUpperCase()+s.slice(1);
+
+/* ---------- the notebook: equations as written on paper ---------- */
+const numT=v=>(v<0?'−':'')+String(Math.abs(v)).replace('.',',');
+const symT=v=>v.replace(/^(\D)(\d+)$/,'$1<sub>$2</sub>');
+const nF=(f,i,sub)=>f.k==='g'?'('+nSide(f.t,sub)+')':f.k==='n'?(i&&f.v<0?`(${numT(f.v)})`:numT(f.v)):sub&&f.v===sub.x?sub.t:`<span class="nx">${symT(f.v)}</span>`;
+const nRow=(a,sub)=>a.map((f,i)=>{const num=f.k==='n'||(sub&&f.v===sub.x),ps=i&&a[i-1].k==='s'&&f.k==='s';return(i&&(num||ps)?' · ':'')+nF(f,i,sub)}).join('');
+const nTerm=(t,sub)=>t.d.length?`<span class="fr"><span>${t.n.length===1&&t.n[0].k==='g'?nSide(t.n[0].t,sub):nRow(t.n,sub)}</span><span>${nRow(t.d,sub)}</span></span>`:nRow(t.n,sub);
+const nSide=(ts,sub)=>ts.length?ts.map((t,i)=>(i?(t.s<0?' − ':' + '):t.s<0?'−':'')+nTerm(t,sub)).join(''):'0';
+const note=(e,sub)=>nSide(e.L,sub)+' = '+nSide(e.R,sub);
+const sg=t=>(t.s<0?'−':'+')+nTerm(t);
+const plain=h=>h.replace(/<\/span><span>/g,' / ').replace(/<[^>]+>/g,'');
+
+/* ---------- drawing ---------- */
+const $=i=>document.getElementById(i),stage=$('stage'),eqEl=$('eq'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const EYES={sad:'<path d="m30 34 14 5M70 34l-14 5" stroke="#332100" stroke-width="4" stroke-linecap="round"/><path d="M42 66q8-8 16 0" fill="none" stroke="#332100" stroke-width="4" stroke-linecap="round"/>',meh:'<path d="M42 63h16" stroke="#332100" stroke-width="4" stroke-linecap="round"/>',joy:'<path d="M39 58q11 17 22 0z" fill="#332100"/>'};
+const face=m=>m==='joy'?'<path d="M32 47q6-9 12 0M56 47q6-9 12 0" fill="none" stroke="#332100" stroke-width="4.5" stroke-linecap="round"/>'+EYES.joy:'<circle cx="39" cy="46" r="8.5" fill="#fff"/><circle cx="61" cy="46" r="8.5" fill="#fff"/><circle cx="41" cy="47" r="4.2" fill="#332100"/><circle cx="59" cy="47" r="4.2" fill="#332100"/>'+EYES[m];
+let mood='sad',bubble='';
+const xBody=v=>{const say=bubble?`<span class="say">${bubble}</span>`:'';bubble='';
+ return v==='x'?`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M23 30 77 86M77 30 23 86" stroke="var(--ring)" stroke-width="37"/><path d="M23 30 77 86M77 30 23 86" stroke="var(--x2)" stroke-width="29"/><path d="M23 21 77 77M77 21 23 77" stroke="var(--ring)" stroke-width="37"/><path d="M23 30 77 86M77 30 23 86" stroke="var(--x2)" stroke-width="29"/><path d="M23 21 77 77M77 21 23 77" stroke="var(--x)" stroke-width="29"/></g>${face(mood)}</svg>${say}`
+ :`<svg viewBox="28 32 44 24" aria-hidden="true"><circle cx="39" cy="46" r="10" fill="#fff" stroke="#d79400" stroke-width="2"/><circle cx="61" cy="46" r="10" fill="#fff" stroke="#d79400" stroke-width="2"/><circle cx="41" cy="47" r="4.6" fill="#332100"/><circle cx="59" cy="47" r="4.6" fill="#332100"/></svg><span>${symT(v)}</span>${say}`};
+const tile=(id,cls,m,html,lab)=>m?`<button class="tile ${cls}" data-id="${id}" data-m="${m}" aria-label="${lab}: перенести через знак дорівнює">${html}</button>`:`<span class="tile ${cls}" data-id="${id}">${html}</span>`;
+function row(fs,t,c,up){return`<span class="r">${fs.map((f,i)=>{
+ const dot=i&&f.k==='n'?'<b class="dot">·</b>':'';
+ if(f.k==='g'){const par=!(fs.length===1&&(up?t.d.length:1)),pm=c.u&&!c.dead?` data-m="term|${c.side}|${t.id}|"`:'';
+  return(par?`<span class="par"${pm}>(</span>`:'')+`<span class="term" style="gap:.14em">${f.t.map((u,j)=>termH(u,j,{x:c.x,dead:1})).join('')}</span>`+(par?'<span class="par">)</span>':'')}
+ if(f.k==='s'&&f.v===c.x)return tile(f.id,'unk'+(f.v==='x'?'':' let'),c.dead?'':up?`term|${c.side}|${t.id}|`:`den|${c.side}|${t.id}|${f.id}`,xBody(f.v),f.v);
+ let s=f.k==='n'?numT(f.v):symT(f.v);if(i&&f.k==='n'&&f.v<0)s=`(${s})`;
+ if(up&&!i&&c.glue)s='−'+s;
+ const cls=f.tmp?'rest':c.u?(up?'mul':'den'):!up?'den':i?'mul':t.s<0?'neg':'pos';
+ return dot+tile(f.id,cls,c.u&&!c.dead&&!f.tmp?`${up?'mul':'den'}|${c.side}|${t.id}|${f.id}`:'',`<span>${s}</span>`,plain(s))}).join('')}</span>`}
+function termH(t,i,c){
+ c={...c,u:hasX(t,c.x)};
+ if(t.n.length===1&&t.n[0].k==='n'&&!t.d.length){const f=t.n[0],v=t.s*f.v,s=(v<0?'−':i||c.sign?'+':'')+numT(Math.abs(v));
+  return`<span class="term">${tile(f.id,f.tmp?'rest':v<0?'neg':'pos',c.dead||f.tmp?'':`term|${c.side}|${t.id}|`,`<span>${s}</span>`,s)}</span>`}
+ c.glue=!i&&!c.sign&&t.s<0&&t.n[0].k==='n';
+ const lone=c.u&&!c.dead&&c.cnt===1&&t.s<0&&!c.glue;
+ const op=c.glue?'':lone?tile(t.id+'s','mul',`neg|${c.side}|${t.id}|`,'<span>−</span>','мінус'):i||t.s<0||c.sign?`<b class="op" data-id="${t.id}s">${t.s<0?'−':'+'}</b>`:'';
+ const body=t.d.length?`<span class="frac">${row(t.n,t,c,true)}<i class="bar" data-id="${t.id}b"></i>${row(t.d,t,c,false)}</span>`:row(t.n,t,c,true);
+ return c.u||c.dead?`<span class="term">${op}${body}</span>`:`<button class="term" data-m="term|${c.side}|${t.id}|" aria-label="${plain(sg(t))}: перенести через знак дорівнює">${op}${body}</button>`}
+const sideH=(e,s,live)=>e[s].length?e[s].map((t,i)=>termH(t,i,{x:e.x,side:s,cnt:e[s].length,dead:!live})).join(''):`<span class="tile zero" data-id="z${s}"><span>0</span></span>`;
+
+let unit=64;
+function fit(){const go=()=>{let u=Math.min(stage.clientWidth*.125,stage.clientHeight*.235,112);
+  for(;u>17;u*=.95){eqEl.style.fontSize=u+'px';if($('rL').offsetWidth<=$('sL').clientWidth-10&&$('rR').offsetWidth<=$('sR').clientWidth-10)break}
+  return u};
+ eqEl.style.gridTemplateColumns='';unit=go();
+ if(unit<50){const l=$('rL').offsetWidth,k=Math.min(.6,Math.max(.4,l/(l+$('rR').offsetWidth)));eqEl.style.gridTemplateColumns=`minmax(0,${k}fr) auto minmax(0,${1-k}fr)`;unit=go()}
+ eqEl.style.setProperty('--u',unit+'px')}
+const mid=r=>[r.left+r.width/2,r.top+r.height/2];
+let first=true;
+function render(e,o={}){
+ const old=new Map;eqEl.querySelectorAll('[data-id]').forEach(n=>old.set(n.dataset.id,{r:n.getBoundingClientRect(),n,s:n.closest('.side')?.id}));
+ o.from?.forEach((r,id)=>old.set(id,{r}));
+ const q=o.real||e,al=aloneSide(q),many=(q.L.length>1&&hasX(q.L,q.x))||(q.R.length>1&&hasX(q.R,q.x))||(hasX(q.L,q.x)&&hasX(q.R,q.x));
+ mood=al?'joy':many?'sad':'meh';
+ bubble=o.quiet?'':al?(done(q)?'Нарешті сам!':'Ще порахуй!'):many?'Тут шумно':'Майже тихо';
+ const wasU=unit;$('rL').innerHTML=sideH(e,'L',o.live);$('rR').innerHTML=sideH(e,'R',o.live);
+ for(const s of'LR'){const b=$('c'+s),c=can(q[s]),op=!c&&openable(q[s],q.x)&&hasX(q[oth(s)],q.x);b.hidden=!o.live||!(c||op);b.textContent=c?'Порахувати':'Розкрити дужки';b.classList.toggle('alt',op)}
+ fit();
+ const now=new Set;const SR=stage.getBoundingClientRect();
+ if(!first&&!calm&&!o.cut)eqEl.querySelectorAll('[data-id]').forEach(n=>{const id=n.dataset.id,p=old.get(id);now.add(id);
+  if(p&&p.r.width){const r=n.getBoundingClientRect(),a=mid(p.r),b=mid(r),k=p.r.height/(r.height||1),dx=a[0]-b[0],dy=a[1]-b[1];
+   if(Math.abs(dx)+Math.abs(dy)>1||Math.abs(k-1)>.03)n.animate([{transform:`translate(${dx}px,${dy}px) scale(${n.classList.contains('bar')?1:k})`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.3,1.35,.5,1)'})}
+  else n.animate([{transform:'scale(0)'},{transform:'scale(1.18)',offset:.7},{transform:'none'}],{duration:420,delay:120,fill:'backwards'})});
+ if(!first&&!calm&&!o.cut)old.forEach((p,id)=>{if(now.has(id)||!p.n||!p.s||p.n.classList.contains('lifted')||p.n.closest('.lifted'))return;
+  const c=p.n.cloneNode(true);c.classList.add('fly');c.style.cssText=`left:${p.r.left-SR.left}px;top:${p.r.top-SR.top}px;width:${p.r.width}px;height:${p.r.height}px;font-size:${c.classList.contains('op')?wasU*.72:p.r.height}px`;stage.append(c);
+  const a=mid(p.r),b=mid($('r'+p.s[1]).getBoundingClientRect());
+  c.animate([{transform:'none',opacity:1},{transform:`translate(${b[0]-a[0]}px,${b[1]-a[1]}px) scale(.3)`,opacity:0}],{duration:360,easing:'ease-in',fill:'forwards'}).finished.then(()=>c.remove(),()=>c.remove())});
+ stage.classList.toggle('win',!!o.live&&!!done(q));first=false}
+function tilt(v){$('sL').style.transform=v?`translateY(${v*.2}em)`:'';$('sR').style.transform=v?`translateY(${-v*.2}em)`:'';$('eqs').style.transform=v?`rotate(${-v*9}deg)`:'';eqEl.classList.toggle('off',!!v)}
+
+/* ---------- sound ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('iks-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('iks-'+k,JSON.stringify(v))}catch{}}};
+let ac,sound=store.get('sound',true);
+function tone(f,to=f,d=.12,at=0,g=.07){if(!sound)return;try{ac??=new AudioContext;if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+const sfx={up:()=>tone(330,440),flip:()=>tone(420,900,.16),land:()=>tone(300,180,.12),no:()=>tone(200,130,.25),pop:()=>{tone(520,700,.08);tone(780,1000,.1,.08)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.22,i*.11))};
+
+/* ---------- dragging ---------- */
+let eq,env={},live=false,ghost=null,busy=false,restT=0,run=0;
+const key=m=>[m.type,m.side,m.tid,m.fid||''].join('|'),unkey=k=>{const[type,side,tid,fid]=k.split('|');return{type,side,tid,fid}};
+const showT=(f,cls)=>`<span class="tile ${cls}" data-id="${f.id}"><span>${f.k==='n'?numT(f.v):symT(f.v)}</span></span>`;
+const isUnk=f=>f.k==='s'&&f.v===eq.x;
+function piece(m){
+ const t=eq[m.side].find(t=>t.id===m.tid);bubble='';
+ if(m.type==='term')return{t,front:termH(t,0,{x:eq.x,dead:1,sign:1}),back:termH({...t,s:-t.s},0,{x:eq.x,dead:1,sign:1}),rest:'0'};
+ const up=m.type!=='den';let f=m.type==='neg'?{...N(-1),id:t.id+'s'}:{...(up?t.n:t.d).find(f=>f.id===m.fid)};
+ if(m.type==='mul'&&f.k==='n'&&t.s<0)f.v=-f.v;
+ const u=isUnk(f),tl=cls=>u?tile(f.id,'unk'+(f.v==='x'?'':' let'),'',xBody(f.v)):f.k==='g'?`<span class="par">(</span>${f.t.map((q,j)=>termH(q,j,{x:eq.x,dead:1})).join('')}<span class="par">)</span>`:showT(f,cls);
+ const low=c=>`<span class="frac" style="font-size:1em"><i class="bar"></i>${tl(c)}</span>`;
+ return{t,f,up,front:up?tl('mul'):low('den'),back:up?low('den'):`<b class="dot">·</b>${tl('mul')}`,rest:'1'}}
+function lift(m){
+ clearTimeout(restT);
+ let el=stage.querySelector(`#eq [data-m="${key(m)}"]`);if(!el)return null;
+ const box=m.type==='term'?el.closest('.term'):el,p=piece(m),r=box.getBoundingClientRect(),S=stage.getBoundingClientRect(),[cx,cy]=mid(r);
+ box.classList.add('lifted');box.dataset.rest=p.rest;
+ const g=document.createElement('div');g.id='ghost';g.style.fontSize=unit+'px';
+ g.innerHTML=`<div class="flip"><div class="face front">${p.front}</div><div class="face back">${expert()?'<span class="tile ask"><span>?</span></span>':p.back}</div></div>`;
+ stage.append(g);stage.classList.add('drag');
+ const V=ev(eq[m.side],env),dl=m.type==='term'?-ev([p.t],env):m.type==='neg'?-2*V:p.up?V/evF(p.f,env)-V:V*evF(p.f,env)-V,s=Math.sign(isInt(dl*1e3)&&Math.round(dl*1e3)===0?0:dl);
+ tilt((m.side==='L'?s:-s)*.7);sfx.up();
+ ghost={m,p,g,box,x0:cx-S.left,y0:cy-S.top,over:false,k:0};place(ghost.x0,ghost.y0);return ghost}
+function place(x,y){const q=ghost;if(!q)return;q.x=x;q.y=y;
+ const c=$('br').offsetLeft+$('br').offsetWidth/2,w=Math.max(unit*.9,40);let k=(x-(c-w))/(2*w);if(q.m.side==='R')k=1-k;k=Math.min(1,Math.max(0,k));q.k=k;
+ q.g.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
+ q.g.firstChild.style.transform=`scale(${1.08+.14*Math.sin(Math.PI*k)}) rotateY(${k>.5?Math.max(118,180*k*k*(3-2*k)):Math.min(62,180*k*k*(3-2*k))}deg)`;
+ if((k>.5)!==q.over){q.over=k>.5;sfx.flip();sparks(c,y,6)}}
+function endGhost(){ghost?.g.remove();ghost?.box.classList.remove('lifted');ghost=null;stage.classList.remove('drag')}
+const tween=(ms,fn)=>new Promise(res=>{const r=run,t0=performance.now();if(calm)ms=1;const f=t=>{if(r!==run)return res(false);const k=Math.min(1,Math.max(0,(t-t0)/ms));fn(k);k<1?requestAnimationFrame(f):res(true)};requestAnimationFrame(f)});
+const ease=k=>k<.5?2*k*k:1-2*(1-k)*(1-k);
+async function goBack(){const q=ghost;if(!q)return;busy=true;const x=q.x,y=q.y;const ok=await tween(260,k=>place(x+(q.x0-x)*ease(k),y+(q.y0-y)*ease(k)));if(!ok)return;endGhost();tilt(0);busy=false}
+async function carry(m,ret){if(busy||ghost)return false;busy=true;if(!lift(m)){busy=false;return false}
+ const q=ghost,tx=stage.clientWidth*(m.side==='L'?.75:.25),ty=stage.clientHeight*.36;
+ const ok=await tween(ret?2600:900,k=>{const e=ret?(k<.42?ease(k/.42):k<.58?1:ease((1-k)/.42)):ease(k);place(q.x0+(tx-q.x0)*e,q.y0+(ty-q.y0)*e-Math.sin(Math.PI*e)*stage.clientHeight*.1)});
+ if(!ok)return false;busy=false;
+ if(ret){endGhost();tilt(0)}else await land();return true}
+function sparks(x,y,n){if(calm)return;const cs=['#ffcf24','#e23d2b','#1d5fd6','#7a3ccf','#fff'];for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%5]}`;stage.append(b);const a=Math.random()*6.28,r=60+Math.random()*(n>10?260:70);b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) rotate(${a*200}deg) scale(.4)`,opacity:0}],{duration:700+Math.random()*600,easing:'cubic-bezier(.2,.7,.5,1)'}).finished.then(()=>b.remove(),()=>b.remove())}}
+
+let down=null;
+stage.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-m]');if(demo)stopDemo();if(!b||!live||busy||ghost||e.button)return;
+ down={m:unkey(b.dataset.m),x:e.clientX,y:e.clientY,id:e.pointerId,on:false};try{stage.setPointerCapture(e.pointerId)}catch{}});
+stage.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;
+ const dx=e.clientX-down.x,dy=e.clientY-down.y;
+ if(!down.on){if(Math.hypot(dx,dy)<5)return;if(!lift(down.m)){down=null;return}down.on=true}
+ if(ghost)place(ghost.x0+dx,ghost.y0+dy)});
+const up=e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;
+ if(!d.on){if(e.type==='pointerup'){if(can(eq[d.m.side]))calc(d.m.side);else say('Не натискай, а тягни через міст, на другий острів.')}return}
+ if(e.type==='pointerup'&&ghost.k>.5)land();else{const s=d.m.side;goBack().then(()=>{if(Math.abs(e.clientX-d.x)>unit*.5&&d.m.type==='term'&&can(eq[s]))calc(s)})}};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('click',e=>{const b=e.target.closest('#eq [data-m]');if(b&&e.detail===0&&live)carry(unkey(b.dataset.m))});
+
+/* ---------- a move ---------- */
+const expert=()=>view!=='urok'&&$('expert').checked;
+async function land(){
+ const q=ghost,m=q.m,res=apply(eq,m);
+ if(res.err){sfx.no();eqEl.classList.remove('shake');void eqEl.offsetWidth;eqEl.classList.add('shake');
+  const w=m.type==='neg'?'Мінус':nF(q.p.f,0);
+  say(`${w} стосується лише ${nX()}, а поруч є сусіди. Спершу переведи ${sg(res.err)}, тоді вже ${m.type==='neg'?'мінус':w}.`);return goBack()}
+ if(expert()&&!(await ask(m,q.p))){return goBack()}
+ const from=new Map,gr=q.g.getBoundingClientRect();
+ q.g.querySelectorAll('.back [data-id]').forEach(n=>from.set(n.dataset.id,n.getBoundingClientRect()));
+ if(expert())(m.type==='term'?[...q.p.t.n,...q.p.t.d]:[q.p.f]).forEach(f=>from.set(f.id,gr));
+ save();S.last={prev:copy(eq),m};S.moves++;
+ S.notes.at(-1).op=opNote(m,q.p);
+ eq=res.eq;S.notes.push({h:note(eq)});
+ render(res.disp,{live:true,from,real:eq});endGhost();tilt(0);sfx.land();
+ restT=setTimeout(()=>render(eq,{live:true}),1300);
+ after(moved(m,q.p))}
+const nX=()=>`<span class="nx">${symT(eq.x)}</span>`;
+const opNote=(m,p)=>m.type==='term'?sg({...p.t,s:-p.t.s}).replace(/^([−+])/,'$1 '):(p.up?': ':'· ')+nF(p.f,1);
+function moved(m,p){
+ if(m.type==='term')return`${sg(p.t)} перейшло через міст і стало ${sg({...p.t,s:-p.t.s})}. На старому місці лишився 0.`;
+ if(m.type==='neg')return`Мінус перед ${nX()} це множення на −1. Тож другий бік ділимо на −1, а тут лишається 1.`;
+ const w=nF(p.f,0);
+ return p.up?`Множення на ${w} стало діленням на ${w}. На старому місці лишилася 1, а множити на 1 можна й не писати.`:`Ділення на ${w} стало множенням на ${w}. Унизу лишилася 1, а ділити на 1 можна й не писати.`}
+function calc(s){if(!live||busy)return;clearTimeout(restT);save();
+ const op=can(eq[s]);eq=copy(eq);eq[s]=op?simp(eq[s]):open(eq[s],eq.x);S.last=null;S.notes.push({h:note(eq)});
+ sfx.pop();render(eq,{live:true});after(op?'Порахували.':'Розкрили дужки: множник дістався кожному.')}
+$('cL').onclick=()=>calc('L');$('cR').onclick=()=>calc('R');
+function save(){S.hist.push({eq:copy(eq),notes:copy(S.notes),moves:S.moves,last:S.last})}
+function after(msg){
+ const s=done(eq);
+ if(s){S.won=true;const o=eq[oth(s)],v=ev(o,{});sfx.win();setTimeout(()=>sparks(stage.clientWidth*(s==='L'?.25:.75),stage.clientHeight*.4,26),150);
+  const L=letters(S.start),numeric=L.length===1;let t=`${nX()} = ${nSide(o)}. `;
+  if(numeric){const f=o[0];
+   if(f?.d.length){const a=f.n[0].v,b=f.d[0].v;if(a>b)t+=`Це ${f.s<0?'−':''}${Math.floor(a/b)} ${Math.floor(a/b)%10===1&&Math.floor(a/b)%100!==11?'ціла':'цілих'} і ${nTerm(T(1,[N(a%b)],[N(b)]))}. `}
+   const c=ev(S.start.L,{[eq.x]:v}),val=isInt(v)?numT(Math.round(v)):nSide(o);
+   t+=`Перевірмо: ${note(S.start,{x:eq.x,t:v<0||f?.d.length?`(${val})`:val})}. Обидва боки дають ${numT(Math.round(c*100)/100)}, сходиться!`}
+  else t+='Літери поводяться так само, як числа: правило те саме.';
+  if(view==='hra'){const ex=S.moves+S.err-S.par,st=ex<=0?3:ex<=2?2:1;if(st>(stars[S.src]||0)){stars[S.src]=st;store.set('stars',stars)}t+=` ${['','★','★★','★★★'][st]}`;strip()}
+  say(t)}
+ else{const a=aloneSide(eq);say(msg+(a?` Тепер на цьому боці тільки ${nX()}. Лишилося порахувати другий.`:can(eq.L)||can(eq.R)?' Тепер натисни «Порахувати».':''))}
+ book();ctl()}
+const letters=e=>[...new Set((str(e.L)+str(e.R)).match(/\p{L}\d*/gu)||[])];
+
+/* the mode where the student picks the operation */
+let pickRes=null;
+function ask(m,p){return new Promise(res=>{
+ const box=$('pick'),d=box.children[1],term=m.type==='term';
+ const lab=term?nTerm(p.t):nF(p.f,1);
+ let ops=term?[['+',p.t.s<0],['−',p.t.s>0],[': ',false]]:p.up?[[': ',true],['−',false],['· ',false]]:[['· ',true],[': ',false],['−',false]];
+ if(!term&&p.f.k==='n'&&p.f.v<0)ops=ops.filter(o=>o[0]!=='−');
+ ops.sort(()=>Math.random()-.5);
+ box.children[0].innerHTML=`Що ${term?sg(p.t):nF(p.f,0)} робитиме на другому боці?`;
+ d.innerHTML=ops.map((o,i)=>`<button class="tile ask" id="op${i}"><span>${o[0]}${lab}</span></button>`).join('');
+ box.hidden=false;busy=true;d.firstChild.focus({preventScroll:true});
+ pickRes=v=>{pickRes=null;box.hidden=true;busy=false;res(v)};
+ [...d.children].forEach((b,i)=>b.onclick=()=>{if(ops[i][1])return pickRes(true);
+  S.err++;sfx.no();b.disabled=true;b.style.opacity=.35;const o=ops[i][0].trim();
+  say(term?(o===':'?`${nTerm(p.t)} тут ${p.t.s<0?'віднімають':'додають'}, а не множать. Згадай протилежну дію до ${p.t.s<0?'віднімання':'додавання'}.`:`Знак не може лишитися той самий. Щоб прибрати ${sg(p.t)}, треба зробити протилежне з обома боками.`)
+   :o==='−'?`Між ${lab} і ${nX()} ${p.up?'множення':'ділення'}, а не додавання. Мінус тут не допоможе: яка дія протилежна до ${p.up?'множення':'ділення'}?`
+   :`${p.up?'Множення':'Ділення'} не прибрати ще одним ${p.up?'множенням':'діленням'}. Потрібна протилежна дія.`)})})}
+$('pickno').onclick=()=>pickRes?.(false);
+
+/* ---------- the lesson and the levels ---------- */
+const first3=()=>{const e=mk('3x - 56 = 0');return why(e,{type:'term',side:'L',tid:e.L[1].id})};
+const mk=(s,x='x')=>({...parse(s),x});
+const SL=[
+ {h:'Дай іксу спокій',p:'Ікс любить тишу, а довкола нього товпляться числа. Переведи їх через міст, і стане видно, чому він дорівнює.',q:'3x - 56 = 0',demo:1,c:'Почни з уроку, він короткий. Або одразу хапай −56 і тягни через міст.'},
+ {h:'Чого хоче ікс',p:'Розв’язати рівняння означає лишити ікса самого з одного боку. Усе інше має опинитися з другого.',f:()=>[{e:mk('2x + 3 = 11'),cap:'Тут іксу тісно: до нього притиснулася 2, а поруч стоїть 3.',tl:0},{e:mk('x = 4'),cap:'А тут він сам, і відповідь видно одразу: x = 4. Далі розберемося, як дійти сюди крок за кроком.',tl:0}]},
+ {h:'Знак = тримає рівновагу',p:'Ліворуч і праворуч завжди порівну. Подивись, що станеться, коли змінити лише один бік.',f:()=>{const a=mk('x + 2 = 7'),b=copy(a),d=T(1,[N(3)]);b.L.push(d);const c=copy(b);c.R.push(T(1,[N(3)]));return[{e:a,cap:'Зараз рівно: зліва стільки ж, скільки справа.',tl:0},{e:b,cap:'Додали 3 тільки ліворуч. Острови перекосило, рівності більше немає.',tl:1},{e:c,cap:'Додали 3 і праворуч. Знову рівно! Що робиш з одним боком, те роби і з другим.',tl:0}]}},
+ {h:'Однаково з обома боками',p:'Обидва боки можна збільшити, зменшити, помножити чи поділити на те саме число. Тільки не множ і не діли на нуль.',f:first3},
+ {h:'Те саме одним рухом',p:'Тягни −56 через міст. Мінус приклеєний до числа й іде разом з ним, а на мосту перевертається на плюс.',q:'3x - 56 = 0',c:'Рухай повільно туди й назад над мостом і дивись, як число перевертається.'},
+ {h:'Число, притиснуте до ікса',p:'3x означає 3 · x, просто крапку не пишуть. Тягни 3 через міст: множення стане діленням, а біля ікса лишиться 1.',q:'3x = 56',c:'Зверни увагу: 3 не стає −3. Міняється дія, а не знак числа.'},
+ {h:'Ікс у дробі',p:'Тут ікса ділять на 4. Тягни 4 через міст: ділення стане множенням, а внизу лишиться 1.',q:'x/4 = 5',c:'Четвірка сидить під рискою. Бери її та веди на другий бік.'},
+ {h:'Хто йде першим',p:'Спершу переводь те, що додають і віднімають. Потім те, що множить або ділить ікса.',q:'2x + 3 = 11',c:'Спробуй почати з двійки, і побачиш, чому вона має зачекати.'},
+ {h:'Усе правило на одній картці',p:'Міст міняє дію на протилежну. Ось і вся магія перенесення.',cards:1,c:'Число без знака має невидимий плюс: 8 це +8. А множник свого знака не міняє: 3 стає дільником 3, а не −3.'}];
+const WL=[['Плюс і мінус',['x + 5 = 12','x - 7 = 10','9 + x = 4','15 = x - 6']],['Множник',['3x = 12','7x = 63','-4x = 20']],['Ікс у дробі',['x/4 = 3','x/5 = -2','2x/3 = 8']],
+ ['Усе разом',['2x + 3 = 11','3x - 56 = 0','5x + 20 = 5','x/2 - 3 = 4','3x/4 + 1 = 10']],['Ікси з обох боків',['x + 12 = 4x','5x - 8 = 2x + 7','5 - x = 2']],['Дужки та ікс унизу',['2(x + 3) = 16','(x - 1)/4 = 3','12/x = 4']],
+ ['Формули з фізики й геометрії',['S = v*t|t','F = m*a|a','ρ = m/V|m','I = U/R|R','v = v0 + a*t|t','P = 2(a + b)|a']]];
+const LV=WL.flatMap(([w,q],g)=>q.map(s=>({w,g,s})));
+let view='urok',idx={urok:0,hra:0},own='3x - 56 = 0|x',S={},fr=null,fi=0,demo=0,stars=store.get('stars',{});
+const say=h=>$('coach').innerHTML=h;
+function book(){$('book').innerHTML=S.notes.map(n=>`<div><span>${n.h}</span>${n.op?`<em>${n.op}</em>`:''}</div>`).join('');$('book').scrollTop=1e5}
+function strip(){$('strip').innerHTML=LV.map((l,i)=>(i&&LV[i-1].g!==l.g?'<i></i>':'')+`<button id="lv${i}" data-l="${i}" aria-label="Рівень ${i+1}, зірок: ${stars[l.s]||0}" ${i===idx.hra?'aria-current="true"':''}>${i+1}<small>${'★'.repeat(stars[l.s]||0)}</small></button>`).join('')}
+function stopDemo(){clearTimeout(demo);demo=0;run++;endGhost();$('pick').hidden=true;pickRes=null;busy=false;down=null;tilt(0)}
+function put(src,msg,snap){
+ const[s,x='x']=src.split('|');eq=mk(s,x);const r=solve(eq);env=r?{[x]:r.val}:{};
+ S={src,start:copy(eq),hist:[],notes:[{h:note(eq)}],moves:0,err:0,par:r?.par||0,last:null,won:false};
+ if(snap){Object.assign(S,snap.S);eq=snap.eq;uid=Math.max(uid,snap.uid)}
+ live=true;fr=null;render(eq,{live:true});say(msg);book();ctl();if(snap&&S.won)after('')}
+function frame(){const f=fr[fi];live=false;render(f.e,{});tilt(f.tl);say(f.cap);
+ if(view==='urok')$('book').innerHTML=fr.slice(0,fi+1).map(q=>`<div><span>${q.tl?note(q.e).replace(' = ',' ≠ '):note(q.e)}</span></div>`).join(''),$('book').scrollTop=1e5;ctl()}
+function show(v,snap){
+ stopDemo();clearTimeout(restT);view=v;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',b.dataset.v===v);
+ $('strip').hidden=v!=='hra';$('own').hidden=v!=='svoie';$('exp').hidden=v==='urok';$('p').hidden=v==='hra';
+ const sl=v==='urok'?SL[idx.urok]:null;$('cards').hidden=!sl?.cards;eqEl.hidden=!!sl?.cards;$('book').hidden=!!sl?.cards;document.body.classList.toggle('cards',!!sl?.cards);
+ if(sl){$('h').textContent=sl.h;$('p').textContent=sl.p;
+  if(sl.cards){live=false;fr=null;S={notes:[]};say(sl.c);ctl()}
+  else if(sl.f){fr=sl.f();fi=Math.min(snap?.fi||0,fr.length-1);S={notes:[]};frame()}
+  else{put(sl.q,sl.c,snap);if(sl.demo&&!snap&&!calm)loop()}}
+ if(v==='hra'){const l=LV[idx.hra],x=l.s.split('|')[1];$('h').textContent=l.w;strip();const b=$('lv'+idx.hra);$('strip').scrollLeft=b.offsetLeft-$('strip').offsetLeft-$('strip').clientWidth/2+22;
+  put(l.s,x?`Вирази <span class="nx">${x}</span>: лиши цю літеру саму з одного боку.`:'Лиши ікса самого. Тягни числа через міст.',snap)}
+ if(v==='svoie'){$('h').textContent='Своє рівняння';$('p').textContent='Впиши приклад із підручника або формулу, і вона стане на острови.';put(own,'Рівняння на місці. Тягни числа через міст.',snap);unk()}}
+function loop(){demo=setTimeout(async()=>{if(!demo)return;const ok=await carry({type:'term',side:'L',tid:eq.L[1]?.id},true);if(ok&&demo)loop()},1500)}
+function ctl(){
+ const b=(id,t,go,off)=>`<button id="${id}" ${go?'class="go"':''} ${off?'disabled':''}>${t}</button>`,sl=view==='urok'?SL[idx.urok]:null;let h='';
+ if(fr&&!sl)h=b('fb','Крок назад',0,!fi)+b('fn',fi<fr.length-1?'Наступний крок':'Зрозуміло',1);
+ else if(sl){h=idx.urok||fi&&fr?b('pv','Назад'):'';
+  h+=idx.urok===0?b('nx','Почати урок',1)+b('play','Одразу грати'):sl.cards?b('play','Грати',1):b('nx','Далі',1);
+  if(idx.urok)h+=`<span>${idx.urok} з ${SL.length-1}</span>`;
+  if(sl.q&&idx.urok)h+=b('hint','Покажи',0,S.won)+b('undo','Скасувати хід',0,!S.hist.length)}
+ else{if(S.won)h=view==='hra'?b('nl',idx.hra<LV.length-1?'Наступний рівень':'На перший рівень',1):b('r2','Ще одне випадкове',1);else h=b('hint','Підказка');
+  h+=b('undo','Скасувати хід',0,!S.hist.length)+b('again','Спочатку',0,!S.hist.length)}
+ if(!fr&&S.last)h+=b('why','Чому так можна?');
+ $('ctl').innerHTML=h}
+const step=d=>{if(fr&&fr[fi+d]){fi+=d;return frame()}
+ const n=idx.urok+d;if(SL[n]){idx.urok=n;fi=0;show('urok');if(d<0&&fr){fi=fr.length-1;frame()}}};
+async function hint(){if(busy||!live)return;const m=next(eq);if(!m)return;
+ if(m.calc||m.open){say(m.calc?'Перенесення готове. Тепер натисни «Порахувати» на острові.':'Ікс є і в дужках, і з другого боку. Натисни «Розкрити дужки».');return}
+ const p=piece(m);say(m.type==='term'?(hasX(p.t,eq.x)?`Збери всі ${nX()} на одному боці: переведи ${sg(p.t)}.`:`Біля ${nX()} стоїть зайвий сусід: ${sg(p.t)}. Тягни його через міст.`):m.type==='neg'?`Перед ${nX()} лишився мінус, тобто множення на −1. Тягни й його.`:p.up?`${nF(p.f,0)} множить. Переведи через міст, і воно почне ділити.`:isUnk(p.f)?`${nX()} унизу дробу. Спершу виведи його звідти на другий бік.`:`${nF(p.f,0)} ділить. Переведи через міст, і воно почне множити.`);
+ if(!calm)await carry(m,true)}
+$('ctl').onclick=e=>{const id=e.target.id;if(!id||e.target.disabled)return;
+ if(busy&&!demo&&!pickRes&&id!=='nx'&&id!=='pv'&&id!=='play')return;
+ if(demo||pickRes||ghost)stopDemo();
+ if(id==='nx')step(1);if(id==='pv')step(-1);if(id==='play')go('hra');if(id==='hint')hint();
+ if(id==='undo'){clearTimeout(restT);const h=S.hist.pop();eq=h.eq;Object.assign(S,{notes:h.notes,moves:h.moves,last:h.last,won:false});render(eq,{live:true});say('Повернули на крок назад.');book();ctl()}
+ if(id==='again')show(view);
+ if(id==='nl'){idx.hra=(idx.hra+1)%LV.length;show('hra')}
+ if(id==='r2')random();
+ if(id==='why'){clearTimeout(restT);fr=why(S.last.prev,S.last.m);fi=0;frame()}
+ if(id==='fb'){fi--;frame()}
+ if(id==='fn'){if(fi<fr.length-1){fi++;frame()}else back()}};
+/* in the game the explanation borrows the islands for a while, then the position comes back */
+function back(){fr=null;live=true;tilt(0);render(eq,{live:true});if(S.won)say(`${note(eq)}. Готово!`);else say('Продовжуй: лиши ікса самого.');book();ctl()}
+$('strip').onclick=e=>{const b=e.target.closest('[data-l]');if(b){idx.hra=+b.dataset.l;show('hra')}};
+
+function unk(){let l=[];try{l=letters(parse($('src').value))}catch{}const c=$('unk').value||own.split('|')[1];$('unk').innerHTML=l.map(q=>`<option>${q}</option>`).join('');$('unk').value=l.includes(c)?c:l.includes('x')?'x':l[0]||'';$('unkl').hidden=l.length<2}
+$('src').oninput=unk;
+$('own').onsubmit=e=>{e.preventDefault();unk();
+ try{const s=$('src').value,x=$('unk').value;parse(s);if(!x)throw Error('Тут немає літери, яку треба знайти.');
+  const q=mk(s,x);if(!solve(q))throw Error(`Не бачу, як тут лишити ${x} саме з одного боку. Гра вміє рівняння без степенів і з однією відповіддю.`);
+  own=s+'|'+x;show('svoie')}
+ catch(er){stopDemo();$('coach').textContent=er.message;sfx.no()}};
+function random(){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),z=v=>v<0?`- ${-v}`:`+ ${v}`,x=R(1,9)*(Math.random()<.3?-1:1),a=R(2,9),b=R(1,20)*(Math.random()<.5?-1:1),k=R(0,3);
+ const s=k<2?`${a}x ${z(b)} = ${a*x+b}`:k===2?`x/${a} ${z(b)} = ${x+b}`:`${a+R(1,4)}x ${z(b)} = ${a}x`;
+ let src=s;if(k===3){const c=a+R(1,4),d=(c-a)*x+b;src=`${c}x ${z(b)} = ${a}x`+(d?` ${z(d)}`:'')}
+ $('src').value=src;$('unk').innerHTML='<option>x</option>';own=src+'|x';show('svoie')}
+$('rnd').onclick=random;
+$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);store.set('sound',sound);sfx.pop()};$('snd').setAttribute('aria-pressed',sound);
+$('expert').checked=store.get('expert',false);$('expert').onchange=()=>{store.set('expert',$('expert').checked);say($('expert').checked?'Тепер на мосту число перетворюється на «?». Ким воно стане, вирішуєш ти.':'Тепер числа перевертаються самі.')};
+const go=v=>{if(location.hash==='#'+v)show(v);else location.hash=v};
+document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(v)go(v)};
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);show(['urok','hra','svoie'].includes(v)?v:'urok')});
+addEventListener('keydown',e=>{if(e.key==='Escape')pickRes?.(false);if(view==='urok'&&!/INPUT|SELECT/.test(e.target.tagName)&&!e.target.closest('#book')){if(e.key==='ArrowRight')stopDemo(),step(1);if(e.key==='ArrowLeft')stopDemo(),step(-1)}});
+$('cards').innerHTML=[[showT({id:'',k:'n',v:-5},'neg'),`<span class="tile pos"><span>+5</span></span>`,'Віднімання стає додаванням. На місці лишається 0.'],[`<span class="tile pos"><span>+5</span></span>`,showT({id:'',k:'n',v:-5},'neg'),'Додавання стає відніманням. На місці лишається 0.'],
+ [`<b class="dot">·</b>`+showT({id:'',k:'n',v:3},'mul'),`<span class="frac"><i class="bar"></i>${showT({id:'',k:'n',v:3},'den')}</span>`,'Множення стає діленням. На місці лишається 1.'],[`<span class="frac"><i class="bar"></i>${showT({id:'',k:'n',v:4},'den')}</span>`,`<b class="dot">·</b>`+showT({id:'',k:'n',v:4},'mul'),'Ділення стає множенням. На місці лишається 1.']]
+ .map(c=>`<div><span class="go">${c[0]}<svg viewBox="0 0 30 24"><path d="M3 12h23m-9-9 9 9-9 9"/></svg>${c[1]}</span>${c[2]}</div>`).join('');
+let ww=0;const ro=new ResizeObserver(()=>{const w=stage.clientWidth+'x'+stage.clientHeight;if(w!==ww){ww=w;if(!ghost&&!eqEl.hidden)fit()}});ro.observe(stage);document.fonts?.ready.then(()=>{if(!ghost)fit()});
+
+function start(d){
+ if(d?.idx){idx=d.idx;own=d.own;show(d.view,d.eq?{S:d.S,eq:d.eq,uid:d.uid,fi:d.fi}:{fi:d.fi})}
+ else{const v=location.hash.slice(1);show(['urok','hra','svoie'].includes(v)?v:'urok')}
+ $('src').value=own.split('|')[0];if(view==='svoie')unk()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{const f=view==='urok'&&(SL[idx.urok].f||SL[idx.urok].cards);return{idx,own,view,fi,uid,eq:f?null:eq,S:f?null:S}});
+hot?.ready?hot.ready(start):start(hot?.data);
+/* for checks from the browser console */
+window.__t={LV,SL,mk,solve,next,apply,simp,ev,note,plain,why,parse,can,done,set:e=>{env=e}};
+}
+</script>
+</body>
+</html>
